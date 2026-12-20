@@ -1,21 +1,36 @@
-# Codex Pulse for Stream Dock
+<p align="center"><img src="screenshots/pulse-en.gif" width="100%" alt="Codex Pulse for Stream Dock — limits, reset times and usage on four keys"></p>
 
-[Download v1.0.0](https://raw.githubusercontent.com/dequrio/codex-pulse-streamdock/v1.0.0/docs/CodexPulse.zip) · [Interactive demo](https://dequrio.github.io/codex-pulse-streamdock/) · [Русский](README.ru.md) · [Release notes](CHANGELOG.md) · [GPL-3.0-only](LICENSE)
+<p align="center">
+<a href="https://github.com/dequrio/codex-pulse-streamdock/releases/latest"><img src="https://img.shields.io/github/v/release/dequrio/codex-pulse-streamdock?color=13786b&amp;label=Release" alt="Release"></a>
+<img src="https://img.shields.io/badge/Windows-x64-1466a0" alt="Windows x64">
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--only-13786b" alt="GPL-3.0-only"></a>
+<a href="README.ru.md"><img src="https://img.shields.io/badge/Language-EN%20%2F%20RU-1466a0" alt="EN / RU"></a>
+<a href="https://github.com/dequrio/codex-pulse-streamdock/stargazers"><img src="https://img.shields.io/github/stars/dequrio/codex-pulse-streamdock?style=flat&amp;color=13786b" alt="Stars"></a>
+</p>
 
-Codex Pulse puts your Codex limits, daily tokens, activity and credits on AJAZZ Stream Dock keys. Press a key to refresh all visible actions using your Codex desktop sign-in.
+<p align="center"><a href="https://raw.githubusercontent.com/dequrio/codex-pulse-streamdock/v1.0.0/docs/CodexPulse.zip"><b>Download v1.0.0</b></a> · <a href="https://dequrio.github.io/codex-pulse-streamdock/"><b>Interactive demo</b></a> · <a href="README.ru.md"><b>Русский</b></a> · <a href="CHANGELOG.md"><b>Release notes</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
 
-**Windows x64 · English and Russian · v1.0.0**
+**Codex Pulse for Stream Dock** puts your Codex usage on AJAZZ keys. The examples below use sample data.
 
-Download CodexPulse.zip from Releases or run the build script below.
+## Four actions for your keys
 
-![Remaining usage](screenshots/preview.png) ![Local reset times](screenshots/reset.png)
+<table>
+<tr><td width="100" align="center"><img src="screenshots/en-0.png" width="80" alt="Limits"></td><td><strong>Limits</strong><br>Show your 5-hour and weekly limits as rings or bars. Press to see both reset times.</td></tr>
+<tr><td width="100" align="center"><img src="screenshots/en-1.png" width="80" alt="Daily Tokens"></td><td><strong>Daily Tokens</strong><br>Track today, yesterday or the day before. Pin a date to keep it on screen.</td></tr>
+<tr><td width="100" align="center"><img src="screenshots/en-2.png" width="80" alt="Activity"></td><td><strong>Activity</strong><br>Check your current streak, personal best, total tokens or longest turn.</td></tr>
+<tr><td width="100" align="center"><img src="screenshots/en-3.png" width="80" alt="Credits"></td><td><strong>Credits</strong><br>See your balance and available resets if your account reports them.</td></tr>
+</table>
 
-The screenshots use sample data. **5h** and **7d** show the percentage remaining in each window. Reset dates use **DD.MM** and local 24-hour time.
+## How updates work
+
+Local Codex logs update limits without network requests. The first visible key triggers a shared online refresh at startup, even in manual mode. Sync runs every **15 minutes** by default while keys are visible. Press any Codex Pulse key to refresh all visible actions.
 
 ## Install on Windows
 
+Windows x64 · .NET Framework 4.8 · AJAZZ Stream Dock · Codex
+
 1. Install AJAZZ Stream Dock and sign in to the Codex desktop app. Manual refresh requires the Windows app package named OpenAI.Codex with a compatible bundled app-server.
-2. Download CodexPulse.zip from a release or build it below. Quit Stream Dock from the system tray.
+2. Download [CodexPulse.zip](https://raw.githubusercontent.com/dequrio/codex-pulse-streamdock/v1.0.0/docs/CodexPulse.zip) or build it below. Quit Stream Dock from the system tray.
 3. Extract the folder named com.dequrio.codexpulse.sdPlugin into `%APPDATA%\HotSpot\StreamDock\plugins`. Check that manifest.json sits directly inside the .sdPlugin folder.
 4. Start Stream Dock and drag **Codex Pulse → Limits** onto a key.
 
@@ -29,20 +44,15 @@ Choose **Advanced → Language (all)** on any key. One preference applies to eve
 
 ![Русская версия](screenshots/ru.png)
 
-## Actions
+## Key settings
 
-Drag an action from **Codex** onto each key. All four actions share the same plugin and connection.
+![Remaining usage](screenshots/preview.png) ![Local reset times](screenshots/reset.png)
 
-| Action | Main controls |
-| --- | --- |
-| Limits | Window, indicator, remaining or used percentage, reset format |
-| Daily Tokens | Usage date |
-| Activity | Streaks, token totals, records or longest turn |
-| Credits | Balance and available resets |
+The **5h** and **7d** windows use local 24-hour reset times and DD.MM dates.
 
 Expand **Advanced** for online sync, connection testing and, for quotas, the group and warning thresholds. Existing Limits keys with a statistics or credit view keep their saved mode.
 
-## Key settings
+
 
 ![Two rings](screenshots/rings.png) ![Used with countdown](screenshots/used.png) ![Single window](screenshots/single.png)
 
@@ -91,3 +101,5 @@ Independent project. Tested with a simulated Stream Dock connection on Windows. 
 
 Codex Pulse is licensed under the [GNU General Public License, version 3 only](LICENSE) (SPDX: GPL-3.0-only). It comes without warranty. The release archive includes the corresponding source and build script in the source folder.
 
+
+<p align="center"><a href="https://github.com/dequrio">dequrio</a> · <a href="LICENSE">GPL-3.0-only</a> · <a href="https://github.com/jelicanin/limitbeacon-streamdeck">LimitBeacon</a></p>
