@@ -1,0 +1,153 @@
+<!doctype html><meta charset="utf-8"><style>
+body{background:#242424;color:#eee;font:13px "Segoe UI";margin:8px}label{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:center;margin:5px}select,button,input{min-width:0;background:#404044;color:white;border:0;border-radius:4px;padding:5px}button{background:#106963}small{display:block;color:#bbb;margin:6px}
+summary{cursor:pointer;color:#a6ddd8;padding:5px}details{margin:4px 5px;border-top:1px solid #444}button{margin:5px}select{height:26px}label{margin:4px 5px}
+</style><main></main><details><summary>Advanced</summary><button>Refresh / test connection</button><small id="status">Press a key to fetch account data.</small></details>
+<script>
+const defaults={style:'ring',clock:'count',warn:'20'};
+const fields={
+ language:['Language (all)','en:English','ru:Russian'],
+ view:['Window','both:Both windows','primary:Primary','secondary:Secondary','daily:Daily tokens','stats:Activity','credits:Credits and spend'],
+ group:['Limit group','auto:Automatic'],style:['Indicator','bar:Bars','ring:Rings'],
+ basis:['Percentage','left:Remaining','used:Used'],clock:['Reset','local:Local time','count:Countdown'],
+ warn:['Warning','30:30% left','25:25% left','20:20% left','15:15% left','10:10% left'],
+ critical:['Critical','10:10% left','5:5% left','0:Empty'],
+ day:['Usage day','0:Today','yesterday:Yesterday','before:Day before yesterday','custom:Custom date'],
+ stat:['Activity','currentStreakDays:Current streak','longestStreakDays:Longest streak','lifetimeTokens:Lifetime tokens','peakDailyTokens:Peak daily tokens','longestRunningTurnSec:Longest turn'],
+ auto:['Online sync (all)','0:Manual only','5:Every 5 min','15:Every 15 min','30:Every 30 min']};
+const translations={
+ language:['Язык (все)','English','Русский'],
+ view:['Период','Оба периода','Основной','Дополнительный','Токены за день','Активность','Кредиты и расходы'],
+ group:['Группа','Автоматически'],style:['Индикатор','Полосы','Кольца'],
+ basis:['Проценты','Осталось','Использовано'],clock:['Сброс','Местное время','Обратный отсчёт'],
+ warn:['Внимание','Осталось 30%','Осталось 25%','Осталось 20%','Осталось 15%','Осталось 10%'],
+ critical:['Критично','Осталось 10%','Осталось 5%','Исчерпано'],
+ day:['День','Сегодня','Вчера','Позавчера','Своя дата'],
+ stat:['Показатель','Текущая серия','Лучшая серия','Всего токенов','Пик за день','Самый долгий запрос'],
+ auto:['Обновление (все)','Вручную','Каждые 5 минут','Каждые 15 минут','Каждые 30 минут']
+};
+let note='Press a key to fetch account data.';
+function translateStatus(){
+ const ru=language==='ru';
+ const map={'Press a key to fetch account data.':'Нажмите кнопку для получения данных аккаунта.','Updating…':'Обновление…','Refresh failed. Check sign-in and connection.':'Не удалось обновить. Проверьте вход в Codex и подключение.','No online update yet':'Данные аккаунта ещё не загружены'};
+ document.getElementById('status').textContent=ru?(map[note]||note.replace(/^Updated /,'Обновлено ')):note;
+}
+let language="en",interval="15";
+let socket,ctx,opts={},action;const controls={};
+for(const [id,[title,...list]] of Object.entries(fields)){
+ const label=document.createElement('label');label.id='row-'+id;label.textContent=title;
+ const el=controls[id]=document.createElement('select');
+ for(const item of list){const [value,name]=item.split(':');el.add(new Option(name,value))}
+ label.append(el);if(['language','group','warn','critical','auto'].includes(id))document.querySelector('details').insertBefore(label,document.querySelector('button'));
+ else document.querySelector('main').append(label);
+ el.onchange=()=>{
+  if(id==='language'){
+   language=el.value;
+   send('sendToPlugin',{cmd:'language',value:language});
+  }else if(id==='auto'){
+   interval=el.value;
+   send('sendToPlugin',{cmd:'interval',value:interval});
+  }else{
+   delete opts.auto;
+   delete opts.language;
+   if(id==='day'){
+    custom=el.value==='custom';
+    if(custom){paint();dateInput.focus();dateInput.select();return}
+   }
+   opts[id]=el.value;
+   send('setSettings',opts);
+  }
+  paint()
+ }
+}
+let groupCount=0,dates=[];
+function localDay(){
+ const now=new Date();
+ return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+}
+let custom=false;
+const row=document.createElement('label');
+row.innerHTML='<span></span><input type="text" maxlength="10" autocomplete="off">';
+controls.day.parentElement.after(row);
+const dateInput=row.querySelector('input');
+const hint=document.createElement('small');row.after(hint);
+function commitDate(){
+ const raw=dateInput.value.trim();
+ const iso=raw.includes('.')?raw.split('.').reverse().join('-'):raw;
+ const t=new Date(iso+'T00:00:00Z');
+ if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(iso)||!Number.isFinite(t.getTime())||t.toISOString().slice(0,10)!==iso||iso>localDay()||iso.startsWith('0000')){
+  hint.textContent=language==='ru'?'Введите существующую дату не позже сегодняшней.':'Enter a valid date no later than today.';
+  return;
+ }
+ custom=false;opts.day=iso;opts.customDate=iso;
+ delete opts.auto;delete opts.language;
+ send('setSettings',opts);paint();
+}
+dateInput.onchange=commitDate;
+dateInput.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();dateInput.blur()}};
+function paintDates(ru,mode){
+ const saved=String(opts.day||'0');
+ const pinned=saved.includes('-');
+ const show=mode==='daily'&&(custom||pinned);
+ row.style.display=show?'grid':'none';hint.style.display=show?'block':'none';
+ row.firstChild.textContent=ru?'Дата':'Date';
+ dateInput.placeholder=ru?'ДД.ММ.ГГГГ':'YYYY-MM-DD';
+ if(show&&document.activeElement!==dateInput){
+  const iso=pinned?saved:opts.customDate||'';
+  dateInput.value=ru?iso.split('-').reverse().join('.'):iso;
+  hint.textContent=ru?'Введите дату и нажмите Enter.':'Enter a date and press Enter.';
+ }
+ controls.day.value=custom||pinned?'custom':saved;
+ if(!controls.day.value){
+  const old=dates[Number(saved)];
+  if(old){opts.day=old;paintDates(ru,mode)}
+  else controls.day.value='0';
+ }
+}
+controls.language.parentElement.after(controls.auto.parentElement);
+function paint(){
+ if(opts.view==='first')opts.view='primary';
+ const ru=language==='ru';
+ const kind=(action||'').split('.').pop();
+ const cards=['daily','stats','credits'];
+ const fixed=cards.includes(kind);
+ const mode=fixed?kind:opts.view||'both';
+ const legacy=!fixed&&cards.includes(mode);
+ const quota=!cards.includes(mode);
+ document.querySelector('summary').textContent=ru?'Дополнительно':'Advanced';
+ document.documentElement.lang=ru?'ru':'en';
+ document.querySelector('button').textContent=ru?'Обновить / проверить соединение':'Refresh / test connection';
+ translateStatus();
+ for(const [id,words] of Object.entries(translations)){
+ const el=controls[id];el.parentElement.firstChild.nodeValue=ru?words[0]:fields[id][0];
+ for(let i=1;i<words.length;i++)el.options[i-1].text=ru?words[i]:fields[id][i].split(':')[1];
+ }
+ for(const option of controls.view.options)option.hidden=cards.includes(option.value)&&!legacy;
+
+ const visible=['language','auto'];
+ if(!fixed)visible.push('view');
+ if(quota)visible.push('style','basis','clock','warn','critical');
+ if(quota&&groupCount>1)visible.push('group');
+ if(mode==='daily')visible.push('day');
+ if(mode==='stats')visible.push('stat');
+ for(const [id,el] of Object.entries(controls)){
+  el.value=id==='language'?language:id==='auto'?interval:opts[id]||defaults[id]||fields[id][1].split(':')[0];
+  el.parentElement.style.display=visible.includes(id)?'grid':'none';
+ }
+ paintDates(ru,mode);
+}
+function send(event,payload){if(socket&&socket.readyState===1)socket.send(JSON.stringify({event,context:ctx,action,payload}))}
+function connectElgatoStreamDeckSocket(port,uuid,register,info,raw){
+ const a=JSON.parse(raw);ctx=uuid;action=a.action;opts=a.payload.settings||{};
+ if(opts.group&&opts.group!=='auto')controls.group.add(new Option(opts.group,opts.group));paint();
+ socket=new WebSocket('ws://127.0.0.1:'+port);
+ socket.onopen=()=>{socket.send(JSON.stringify({event:register,uuid}));send('sendToPlugin',{cmd:'status'})};
+ socket.onmessage=e=>{const m=JSON.parse(e.data),p=m.payload||{};
+ if(Array.isArray(p.dates)){dates=p.dates;paint()}
+ if(m.event==='didReceiveSettings'){opts=p.settings||{};paint()}
+ if(m.event==='sendToPropertyInspector'&&p.language){language=p.language;if(p.interval!=null)interval=String(p.interval);paint()}
+ if(Array.isArray(p.groups)){groupCount=new Set(p.groups.filter(g=>g&&g!=='auto')).size;controls.group.length=1;for(const g of new Set([...p.groups,opts.group]))if(g&&g!=='auto')controls.group.add(new Option(g,g));paint()}
+ if(p.status){note=p.saveError?(language==='ru'?'Не удалось сохранить настройку':'Unable to save setting'):p.status;translateStatus()}}
+}
+window.connectSocket=connectElgatoStreamDeckSocket;
+document.querySelector('button').onclick=()=>send('sendToPlugin',{cmd:'refresh'});
+</script>

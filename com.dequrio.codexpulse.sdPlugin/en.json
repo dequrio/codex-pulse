@@ -1,0 +1,21 @@
+{
+  "Name": "Codex Pulse",
+  "Description": "Monitor Codex limits, daily tokens, activity and credits on Stream Dock.",
+  "Category": "Codex Pulse",
+  "com.dequrio.codexpulse.remaining": {
+    "Name": "Limits",
+    "Tooltip": "Show remaining usage for the 5-hour and 7-day windows. Press to refresh and see reset times."
+  },
+  "com.dequrio.codexpulse.daily": {
+    "Name": "Daily Tokens",
+    "Tooltip": "Show token usage for a selected day."
+  },
+  "com.dequrio.codexpulse.stats": {
+    "Name": "Activity",
+    "Tooltip": "Show streaks, token records or longest turn."
+  },
+  "com.dequrio.codexpulse.credits": {
+    "Name": "Credits",
+    "Tooltip": "Show the balance and available resets."
+  }
+}

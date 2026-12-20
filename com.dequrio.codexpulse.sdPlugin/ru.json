@@ -1,0 +1,21 @@
+{
+  "Name": "Codex Pulse",
+  "Category": "Codex Pulse",
+  "Description": "Лимиты, токены, активность и кредиты Codex на Stream Dock.",
+  "com.dequrio.codexpulse.remaining": {
+    "Name": "Limits",
+    "Tooltip": "Нажмите, чтобы обновить данные и увидеть время сброса."
+  },
+  "com.dequrio.codexpulse.daily": {
+    "Name": "Daily Tokens",
+    "Tooltip": "Расход токенов за выбранный день."
+  },
+  "com.dequrio.codexpulse.stats": {
+    "Name": "Activity",
+    "Tooltip": "Серии дней, рекорды и длительность запросов."
+  },
+  "com.dequrio.codexpulse.credits": {
+    "Name": "Credits",
+    "Tooltip": "Баланс и доступные сбросы."
+  }
+}

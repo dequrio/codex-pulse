@@ -1,0 +1,92 @@
+{
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "4.1"
+  },
+  "Actions": [
+    {
+      "Icon": "icon",
+      "Name": "Limits",
+      "States": [
+        {
+          "Image": "icon",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Show remaining usage for the 5-hour and 7-day windows. Press to refresh and see reset times.",
+      "UUID": "com.dequrio.codexpulse.remaining",
+      "PropertyInspectorPath": "settings.html"
+    },
+    {
+      "Icon": "daily",
+      "Name": "Daily Tokens",
+      "States": [
+        {
+          "Image": "daily",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Show token usage for a selected day.",
+      "UUID": "com.dequrio.codexpulse.daily",
+      "PropertyInspectorPath": "settings.html"
+    },
+    {
+      "Icon": "stats",
+      "Name": "Activity",
+      "States": [
+        {
+          "Image": "stats",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Show streaks, token records or longest turn.",
+      "UUID": "com.dequrio.codexpulse.stats",
+      "PropertyInspectorPath": "settings.html"
+    },
+    {
+      "Icon": "credits",
+      "Name": "Credits",
+      "States": [
+        {
+          "Image": "credits",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Show the balance and available resets.",
+      "UUID": "com.dequrio.codexpulse.credits",
+      "PropertyInspectorPath": "settings.html"
+    }
+  ],
+  "Author": "dequrio",
+  "CodePathWin": "CodexPulse.exe",
+  "CodePath": "CodexPulse.exe",
+  "Description": "Monitor Codex limits, daily tokens, activity and credits on Stream Dock.",
+  "Category": "Codex Pulse",
+  "CategoryIcon": "icon",
+  "Name": "Codex Pulse",
+  "Icon": "icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "PropertyInspectorPath": "settings.html"
+}
