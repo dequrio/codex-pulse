@@ -1,6 +1,6 @@
 # Codex Pulse for Stream Dock
 
-[Скачать v1.0.0](https://github.com/dequrio/codex-pulse-streamdock/releases/download/v1.0.0/CodexPulse.zip) · [Демонстрация](https://dequrio.github.io/codex-pulse-streamdock/ru.html) · [English](README.md) · [GPL-3.0-only](LICENSE)
+[Скачать v1.0.0](https://raw.githubusercontent.com/dequrio/codex-pulse-streamdock/v1.0.0/docs/CodexPulse.zip) · [Демонстрация](https://dequrio.github.io/codex-pulse-streamdock/ru.html) · [English](README.md) · [GPL-3.0-only](LICENSE)
 
 Четыре действия для AJAZZ Stream Dock на Windows x64 с .NET Framework 4.8.
 
