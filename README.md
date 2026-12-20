@@ -1,6 +1,6 @@
 # Codex Pulse for Stream Dock
 
-[Download v1.0.0](https://github.com/dequrio/codex-pulse-streamdock/releases/download/v1.0.0/CodexPulse.zip) · [Interactive demo](https://dequrio.github.io/codex-pulse-streamdock/) · [Русский](README.ru.md) · [Release notes](CHANGELOG.md) · [GPL-3.0-only](LICENSE)
+[Download v1.0.0](https://raw.githubusercontent.com/dequrio/codex-pulse-streamdock/v1.0.0/docs/CodexPulse.zip) · [Interactive demo](https://dequrio.github.io/codex-pulse-streamdock/) · [Русский](README.ru.md) · [Release notes](CHANGELOG.md) · [GPL-3.0-only](LICENSE)
 
 Codex Pulse puts your Codex limits, daily tokens, activity and credits on AJAZZ Stream Dock keys. Press a key to refresh all visible actions using your Codex desktop sign-in.
 
