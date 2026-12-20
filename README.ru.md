@@ -1,14 +1,14 @@
 <p align="center"><img src="screenshots/pulse-ru.gif" width="100%" alt="Codex Pulse for Stream Dock — лимиты, время сброса и статистика на четырёх кнопках"></p>
 
 <p align="center">
-<a href="https://github.com/dequrio/codex-pulse-streamdock/releases/latest"><img src="https://img.shields.io/github/v/release/dequrio/codex-pulse-streamdock?color=13786b&amp;label=Release" alt="Release"></a>
+<a href="https://github.com/dequrio/codex-pulse/releases/latest"><img src="https://img.shields.io/github/v/release/dequrio/codex-pulse?color=13786b&amp;label=Release" alt="Release"></a>
 <img src="https://img.shields.io/badge/Windows-x64-1466a0" alt="Windows x64">
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--only-13786b" alt="GPL-3.0-only"></a>
 <a href="README.md"><img src="https://img.shields.io/badge/Language-EN%20%2F%20RU-1466a0" alt="EN / RU"></a>
-<a href="https://github.com/dequrio/codex-pulse-streamdock/stargazers"><img src="https://img.shields.io/github/stars/dequrio/codex-pulse-streamdock?style=flat&amp;color=13786b" alt="Stars"></a>
+<a href="https://github.com/dequrio/codex-pulse/stargazers"><img src="https://img.shields.io/github/stars/dequrio/codex-pulse?style=flat&amp;color=13786b" alt="Stars"></a>
 </p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/dequrio/codex-pulse-streamdock/v1.0.0/docs/CodexPulse.zip"><b>Скачать v1.0.0</b></a> · <a href="https://dequrio.github.io/codex-pulse-streamdock/ru.html"><b>Демонстрация</b></a> · <a href="README.md"><b>English</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/dequrio/codex-pulse/v1.0.0/docs/CodexPulse.zip"><b>Скачать v1.0.0</b></a> · <a href="https://dequrio.github.io/codex-pulse/ru.html"><b>Демонстрация</b></a> · <a href="README.md"><b>English</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
 
 **Codex Pulse for Stream Dock** выводит статистику Codex на кнопки AJAZZ. На иллюстрациях показаны демонстрационные данные.
 
@@ -32,7 +32,7 @@
 Windows x64 · .NET Framework 4.8 · AJAZZ Stream Dock · Codex
 
 1. Установите AJAZZ Stream Dock и войдите в настольное приложение Codex для Windows. Для синхронизации нужен встроенный Codex App Server.
-2. Скачайте [CodexPulse.zip](https://raw.githubusercontent.com/dequrio/codex-pulse-streamdock/v1.0.0/docs/CodexPulse.zip). Закройте Stream Dock через трей. Скопируйте папку `com.dequrio.codexpulse.sdPlugin` из CodexPulse.zip в `%APPDATA%\HotSpot\StreamDock\plugins`. Внутри неё должен сразу находиться manifest.json.
+2. Скачайте [CodexPulse.zip](https://raw.githubusercontent.com/dequrio/codex-pulse/v1.0.0/docs/CodexPulse.zip). Закройте Stream Dock через трей. Скопируйте папку `com.dequrio.codexpulse.sdPlugin` из CodexPulse.zip в `%APPDATA%\HotSpot\StreamDock\plugins`. Внутри неё должен сразу находиться manifest.json.
 3. Запустите Stream Dock. В категории **Codex Pulse** перетащите действие на кнопку. В **Advanced → Language (all)** выберите **Russian**.
 4. Если использовали тестовую версию с другим идентификатором, добавьте кнопки заново. Сохраните старый профиль до проверки.
 

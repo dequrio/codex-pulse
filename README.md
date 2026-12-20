@@ -1,14 +1,14 @@
 <p align="center"><img src="screenshots/pulse-en.gif" width="100%" alt="Codex Pulse for Stream Dock — limits, reset times and usage on four keys"></p>
 
 <p align="center">
-<a href="https://github.com/dequrio/codex-pulse-streamdock/releases/latest"><img src="https://img.shields.io/github/v/release/dequrio/codex-pulse-streamdock?color=13786b&amp;label=Release" alt="Release"></a>
+<a href="https://github.com/dequrio/codex-pulse/releases/latest"><img src="https://img.shields.io/github/v/release/dequrio/codex-pulse?color=13786b&amp;label=Release" alt="Release"></a>
 <img src="https://img.shields.io/badge/Windows-x64-1466a0" alt="Windows x64">
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--only-13786b" alt="GPL-3.0-only"></a>
 <a href="README.ru.md"><img src="https://img.shields.io/badge/Language-EN%20%2F%20RU-1466a0" alt="EN / RU"></a>
-<a href="https://github.com/dequrio/codex-pulse-streamdock/stargazers"><img src="https://img.shields.io/github/stars/dequrio/codex-pulse-streamdock?style=flat&amp;color=13786b" alt="Stars"></a>
+<a href="https://github.com/dequrio/codex-pulse/stargazers"><img src="https://img.shields.io/github/stars/dequrio/codex-pulse?style=flat&amp;color=13786b" alt="Stars"></a>
 </p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/dequrio/codex-pulse-streamdock/v1.0.0/docs/CodexPulse.zip"><b>Download v1.0.0</b></a> · <a href="https://dequrio.github.io/codex-pulse-streamdock/"><b>Interactive demo</b></a> · <a href="README.ru.md"><b>Русский</b></a> · <a href="CHANGELOG.md"><b>Release notes</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/dequrio/codex-pulse/v1.0.0/docs/CodexPulse.zip"><b>Download v1.0.0</b></a> · <a href="https://dequrio.github.io/codex-pulse/"><b>Interactive demo</b></a> · <a href="README.ru.md"><b>Русский</b></a> · <a href="CHANGELOG.md"><b>Release notes</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
 
 **Codex Pulse for Stream Dock** puts your Codex usage on AJAZZ keys. The examples below use sample data.
 
@@ -30,7 +30,7 @@ Local Codex logs update limits without network requests. The first visible key t
 Windows x64 · .NET Framework 4.8 · AJAZZ Stream Dock · Codex
 
 1. Install AJAZZ Stream Dock and sign in to the Codex desktop app. Manual refresh requires the Windows app package named OpenAI.Codex with a compatible bundled app-server.
-2. Download [CodexPulse.zip](https://raw.githubusercontent.com/dequrio/codex-pulse-streamdock/v1.0.0/docs/CodexPulse.zip) or build it below. Quit Stream Dock from the system tray.
+2. Download [CodexPulse.zip](https://raw.githubusercontent.com/dequrio/codex-pulse/v1.0.0/docs/CodexPulse.zip) or build it below. Quit Stream Dock from the system tray.
 3. Extract the folder named com.dequrio.codexpulse.sdPlugin into `%APPDATA%\HotSpot\StreamDock\plugins`. Check that manifest.json sits directly inside the .sdPlugin folder.
 4. Start Stream Dock and drag **Codex Pulse → Limits** onto a key.
 
