@@ -1,0 +1,6 @@
+*.exe
+*.zip
+!docs/*.zip
+*.bak
+.vs/
+Thumbs.db
