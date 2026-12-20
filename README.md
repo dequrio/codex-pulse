@@ -8,7 +8,7 @@
 <a href="https://github.com/dequrio/codex-pulse/stargazers"><img src="https://img.shields.io/github/stars/dequrio/codex-pulse?style=flat&amp;color=13786b" alt="Stars"></a>
 </p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/dequrio/codex-pulse/v1.0.0/docs/CodexPulse.zip"><b>Download v1.0.0</b></a> · <a href="https://dequrio.github.io/codex-pulse/"><b>Interactive demo</b></a> · <a href="README.ru.md"><b>Русский</b></a> · <a href="CHANGELOG.md"><b>Release notes</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/dequrio/codex-pulse/v1.0.0/docs/CodexPulse.zip"><b>Download v1.0.0</b></a> · <a href="https://github.tr0llik.ru/codex-pulse/"><b>Interactive demo</b></a> · <a href="README.ru.md"><b>Русский</b></a> · <a href="CHANGELOG.md"><b>Release notes</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
 
 **Codex Pulse for Stream Dock** puts your Codex usage on AJAZZ keys. The examples below use sample data.
 
