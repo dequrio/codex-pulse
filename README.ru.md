@@ -8,7 +8,7 @@
 <a href="https://github.com/dequrio/codex-pulse/stargazers"><img src="https://img.shields.io/github/stars/dequrio/codex-pulse?style=flat&amp;color=13786b" alt="Stars"></a>
 </p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/dequrio/codex-pulse/v1.0.0/docs/CodexPulse.zip"><b>Скачать v1.0.0</b></a> · <a href="https://dequrio.github.io/codex-pulse/ru.html"><b>Демонстрация</b></a> · <a href="README.md"><b>English</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/dequrio/codex-pulse/v1.0.0/docs/CodexPulse.zip"><b>Скачать v1.0.0</b></a> · <a href="https://github.tr0llik.ru/codex-pulse/ru.html"><b>Демонстрация</b></a> · <a href="README.md"><b>English</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
 
 **Codex Pulse for Stream Dock** выводит статистику Codex на кнопки AJAZZ. На иллюстрациях показаны демонстрационные данные.
 
