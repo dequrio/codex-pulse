@@ -4,8 +4,15 @@ Set-Location (Split-Path $PSScriptRoot)
 $dest = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
 Expand-Archive -LiteralPath CodexPulse.zip -DestinationPath $dest
 $dir = Join-Path $dest 'com.dequrio.codexpulse.sdPlugin'
-foreach ($file in 'source/Pulse.cs','source/LICENSE','source/build.ps1','source/README.md') {
-    if (!(Test-Path (Join-Path $dest $file) -PathType Leaf)) { throw "Missing $file" }
+$source = "$dest-src"
+Expand-Archive -LiteralPath CodexPulse-source.zip -DestinationPath $source
+if (@(Get-ChildItem $dest -Force).Count -ne 1) { throw 'Unexpected installation root' }
+foreach ($f in Get-ChildItem $dir -Recurse -File) {
+    if ($f.DirectoryName -ne $dir -or $f.Name -notmatch '^(LICENSE|CodexPulse[.]exe|settings[.]html|(?:en|ru|manifest)[.]json|[\w@-]+[.]png)$') { throw "Unexpected plugin file $f" }
+}
+if (Get-ChildItem $source -Recurse -File -Include *.exe,*.dll,*.zip,*.tar,*.gz) { throw 'Unexpected source payload' }
+foreach ($file in 'Pulse.cs','LICENSE','build.ps1','README.md','com.dequrio.codexpulse.sdPlugin/manifest.json') {
+    if (!(Test-Path (Join-Path $source $file) -PathType Leaf)) { throw "Missing $file" }
 }
 foreach ($file in 'manifest.json','en.json','ru.json') {
     Get-Content (Join-Path $dir $file) -Raw -Encoding UTF8 | ConvertFrom-Json | Out-Null

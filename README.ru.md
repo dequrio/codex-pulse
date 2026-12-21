@@ -8,7 +8,7 @@
 <a href="https://github.com/dequrio/codex-pulse/stargazers"><img src="https://img.shields.io/github/stars/dequrio/codex-pulse?style=flat&amp;color=13786b" alt="Stars"></a>
 </p>
 
-<p align="center"><a href="https://github.com/dequrio/codex-pulse/releases/download/v1.0.0/CodexPulse.zip"><b>Скачать v1.0.0</b></a> · <a href="https://github.tr0llik.ru/codex-pulse/ru.html"><b>Демонстрация</b></a> · <a href="README.md"><b>English</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
+<p align="center"><a href="https://github.com/dequrio/codex-pulse/releases/download/v1.0.1/CodexPulse.zip"><b>Скачать v1.0.1</b></a> · <a href="https://github.tr0llik.ru/codex-pulse/ru.html"><b>Демонстрация</b></a> · <a href="README.md"><b>English</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
 
 **Codex Pulse for Stream Dock** выводит статистику Codex на кнопки AJAZZ. На иллюстрациях показаны демонстрационные данные.
 
@@ -32,7 +32,7 @@
 Windows x64 · .NET Framework 4.8 · AJAZZ Stream Dock · Codex
 
 1. Установите AJAZZ Stream Dock и войдите в настольное приложение Codex для Windows. Для синхронизации нужен встроенный Codex App Server.
-2. Скачайте [CodexPulse.zip](https://github.com/dequrio/codex-pulse/releases/download/v1.0.0/CodexPulse.zip). Закройте Stream Dock через трей. Скопируйте папку `com.dequrio.codexpulse.sdPlugin` из CodexPulse.zip в `%APPDATA%\HotSpot\StreamDock\plugins`. Внутри неё должен сразу находиться manifest.json.
+2. Скачайте [CodexPulse.zip](https://github.com/dequrio/codex-pulse/releases/download/v1.0.1/CodexPulse.zip). Закройте Stream Dock через трей. Скопируйте папку `com.dequrio.codexpulse.sdPlugin` из CodexPulse.zip в `%APPDATA%\HotSpot\StreamDock\plugins`. Внутри неё должен сразу находиться manifest.json.
 3. Запустите Stream Dock. В категории **Codex Pulse** перетащите действие на кнопку. В **Advanced → Language (all)** выберите **Russian**.
 4. Если использовали тестовую версию с другим идентификатором, добавьте кнопки заново. Сохраните старый профиль до проверки.
 
@@ -43,6 +43,8 @@ Windows x64 · .NET Framework 4.8 · AJAZZ Stream Dock · Codex
 В разделе **Дополнительно** можно выбрать ручное обновление или общий таймер. Для лимитов доступны кольца и полосы, остаток или расход, местное время сброса или обратный отсчёт. По умолчанию предупреждение появляется при остатке 20%, критический уровень — 10%. Для закрепления дня в Daily Tokens введите дату в формате ДД.ММ.ГГГГ или ГГГГ-ММ-ДД. В Activity также доступен дневной рекорд по токенам.
 
 ## Сборка и лицензия
+
+[Исходники и скрипт сборки](https://github.com/dequrio/codex-pulse/releases/download/v1.0.1/CodexPulse-source.zip) доступны отдельным архивом. Для установки нужен только `CodexPulse.zip`.
 
 Сборка из корня проекта в PowerShell — `.\build.ps1`. Исполняемый файл без цифровой подписи. Проект независимый. Совместимость с конкретной моделью панели может различаться.
 

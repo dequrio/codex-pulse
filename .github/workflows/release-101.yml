@@ -1,0 +1,35 @@
+name: Publish separate packages for v1.0.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-101.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and verify both packages
+        shell: powershell
+        run: |
+          if (git ls-files '*.zip' '*.exe') { throw 'Generated files in source tree' }
+          ./build.ps1
+          ./tests/check.ps1
+          Expand-Archive CodexPulse-source.zip "$env:RUNNER_TEMP\rebuild"
+          & "$env:RUNNER_TEMP\rebuild\build.ps1"
+          & "$env:RUNNER_TEMP\rebuild\tests\check.ps1"
+      - name: Publish new release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view v1.0.0 --json body --jq .body | sed 's/v1\.0\.0/v1.0.1/g' > previous.md
+          echo '**Packaging fix:** Install only CodexPulse.zip. Source code is distributed separately. Both source downloads exclude release binaries and nested archives.' > notes.md
+          echo >> notes.md
+          cat previous.md >> notes.md
+          gh release create v1.0.1 CodexPulse.zip CodexPulse-source.zip SHA256SUMS.txt --target "$GITHUB_SHA" --title 'Codex Pulse for Stream Dock v1.0.1' --notes-file notes.md

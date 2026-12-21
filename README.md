@@ -8,7 +8,7 @@
 <a href="https://github.com/dequrio/codex-pulse/stargazers"><img src="https://img.shields.io/github/stars/dequrio/codex-pulse?style=flat&amp;color=13786b" alt="Stars"></a>
 </p>
 
-<p align="center"><a href="https://github.com/dequrio/codex-pulse/releases/download/v1.0.0/CodexPulse.zip"><b>Download v1.0.0</b></a> · <a href="https://github.tr0llik.ru/codex-pulse/"><b>Interactive demo</b></a> · <a href="README.ru.md"><b>Русский</b></a> · <a href="CHANGELOG.md"><b>Release notes</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
+<p align="center"><a href="https://github.com/dequrio/codex-pulse/releases/download/v1.0.1/CodexPulse.zip"><b>Download v1.0.1</b></a> · <a href="https://github.tr0llik.ru/codex-pulse/"><b>Interactive demo</b></a> · <a href="README.ru.md"><b>Русский</b></a> · <a href="CHANGELOG.md"><b>Release notes</b></a> · <a href="LICENSE"><b>GPL-3.0-only</b></a></p>
 
 **Codex Pulse for Stream Dock** puts your Codex usage on AJAZZ keys. The examples below use sample data.
 
@@ -30,7 +30,7 @@ Local Codex logs update limits without network requests. The first visible key t
 Windows x64 · .NET Framework 4.8 · AJAZZ Stream Dock · Codex
 
 1. Install AJAZZ Stream Dock and sign in to the Codex desktop app. Manual refresh requires the Windows app package named OpenAI.Codex with a compatible bundled app-server.
-2. Download [CodexPulse.zip](https://github.com/dequrio/codex-pulse/releases/download/v1.0.0/CodexPulse.zip) or build it below. Quit Stream Dock from the system tray.
+2. Download [CodexPulse.zip](https://github.com/dequrio/codex-pulse/releases/download/v1.0.1/CodexPulse.zip) or build it below. Quit Stream Dock from the system tray.
 3. Extract the folder named com.dequrio.codexpulse.sdPlugin into `%APPDATA%\HotSpot\StreamDock\plugins`. Check that manifest.json sits directly inside the .sdPlugin folder.
 4. Start Stream Dock and drag **Codex Pulse → Limits** onto a key.
 
@@ -93,13 +93,13 @@ On 64-bit Windows with .NET Framework 4.8, run the following in PowerShell from 
 .\build.ps1
 ```
 
-The script compiles Pulse.cs and creates CodexPulse.zip. The executable is unsigned. The plugin reads session files under `CODEX_HOME\sessions` or `%USERPROFILE%\.codex\sessions` and sends button images to Stream Dock over localhost.
+The script compiles Pulse.cs and creates the installable `CodexPulse.zip`, the separate `CodexPulse-source.zip` and `SHA256SUMS.txt`. The executable is unsigned. The plugin reads session files under `CODEX_HOME\sessions` or `%USERPROFILE%\.codex\sessions` and sends button images to Stream Dock over localhost.
 
 Independent project. Tested with a simulated Stream Dock connection on Windows. Hardware compatibility may vary.
 
 ## License
 
-Codex Pulse is licensed under the [GNU General Public License, version 3 only](LICENSE) (SPDX: GPL-3.0-only). It comes without warranty. The release archive includes the corresponding source and build script in the source folder.
+Codex Pulse is licensed under the [GNU General Public License, version 3 only](LICENSE) (SPDX: GPL-3.0-only). It comes without warranty. Download the [corresponding source and build script](https://github.com/dequrio/codex-pulse/releases/download/v1.0.1/CodexPulse-source.zip) separately.
 
 
 <p align="center"><a href="https://github.com/dequrio">dequrio</a> · <a href="LICENSE">GPL-3.0-only</a> · <a href="https://github.com/jelicanin/limitbeacon-streamdeck">LimitBeacon</a></p>

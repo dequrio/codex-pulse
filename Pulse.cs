@@ -222,7 +222,7 @@ class Pulse
                 {
                     var input = p.StandardInput;
                     input.AutoFlush = true;
-                    input.WriteLine("{\"id\":1,\"method\":\"initialize\",\"params\":{\"clientInfo\":{\"name\":\"codex_pulse\",\"version\":\"1.0.0\"}}}");
+                    input.WriteLine("{\"id\":1,\"method\":\"initialize\",\"params\":{\"clientInfo\":{\"name\":\"codex_pulse\",\"version\":\"1.0.1\"}}}");
                     Reply(p, 1);
                     input.WriteLine("{\"method\":\"initialized\"}");
                     input.WriteLine("{\"id\":2,\"method\":\"account/rateLimits/read\",\"params\":{}}");

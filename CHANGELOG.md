@@ -1,5 +1,9 @@
 # Codex Pulse for Stream Dock
 
+## v1.0.1
+
+- Separate the installable plugin and buildable source archives. Keep generated packages out of GitHub source downloads.
+
 ## v1.0.0
 
 - Four Windows keypad actions for AJAZZ Stream Dock. View two quotas on one key or choose a single window.
