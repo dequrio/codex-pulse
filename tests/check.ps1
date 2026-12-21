@@ -7,8 +7,9 @@ $dir = Join-Path $dest 'com.dequrio.codexpulse.sdPlugin'
 $source = "$dest-src"
 Expand-Archive -LiteralPath CodexPulse-source.zip -DestinationPath $source
 if (@(Get-ChildItem $dest -Force).Count -ne 1) { throw 'Unexpected installation root' }
-foreach ($f in Get-ChildItem $dir -Recurse -File) {
-    if ($f.DirectoryName -ne $dir -or $f.Name -notmatch '^(LICENSE|CodexPulse[.]exe|settings[.]html|(?:en|ru|manifest)[.]json|[\w@-]+[.]png)$') { throw "Unexpected plugin file $f" }
+if (Get-ChildItem $dir -Force -Directory) { throw 'Unexpected subdirectory in plugin' }
+foreach ($f in Get-ChildItem $dir -Force -File) {
+    if ($f.Name -notmatch '^(LICENSE|CodexPulse[.]exe|settings[.]html|(?:en|ru|manifest)[.]json|[\w@-]+[.]png)$') { throw "Unexpected plugin file $f" }
 }
 if (Get-ChildItem $source -Recurse -File -Include *.exe,*.dll,*.zip,*.tar,*.gz) { throw 'Unexpected source payload' }
 foreach ($file in 'Pulse.cs','LICENSE','build.ps1','README.md','com.dequrio.codexpulse.sdPlugin/manifest.json') {
