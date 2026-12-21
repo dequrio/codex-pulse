@@ -1,0 +1,32 @@
+name: Build and test Codex Pulse
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compile and package Windows plugin
+        run: |
+          ./build.ps1
+          if (!(Test-Path CodexPulse.zip)) { throw 'Missing package' }
+      - name: Test compiled plugin and ZIP contents
+        run: ./tests/check.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          path: CodexPulse.zip
+          archive: false
+          retention-days: 30
+          if-no-files-found: error

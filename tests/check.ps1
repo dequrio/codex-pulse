@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: GPL-3.0-only
+$ErrorActionPreference = 'Stop'
+Set-Location (Split-Path $PSScriptRoot)
+$dest = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+Expand-Archive -LiteralPath CodexPulse.zip -DestinationPath $dest
+$dir = Join-Path $dest 'com.dequrio.codexpulse.sdPlugin'
+foreach ($file in 'source/Pulse.cs','source/LICENSE','source/build.ps1','source/README.md') {
+    if (!(Test-Path (Join-Path $dest $file) -PathType Leaf)) { throw "Missing $file" }
+}
+foreach ($file in 'manifest.json','en.json','ru.json') {
+    Get-Content (Join-Path $dir $file) -Raw -Encoding UTF8 | ConvertFrom-Json | Out-Null
+}
+$m = Get-Content (Join-Path $dir 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($m.Actions.Count -ne 4 -or @($m.Actions.UUID | Sort-Object -Unique).Count -ne 4) {
+    throw 'Expected four distinct actions'
+}
+if ($m.CodePathWin -ne 'CodexPulse.exe') { throw 'Incorrect executable name' }
+foreach ($file in 'LICENSE','settings.html','CodexPulse.exe') {
+    if (!(Test-Path (Join-Path $dir $file) -PathType Leaf)) { throw "Missing $file" }
+}
+foreach ($a in $m.Actions) {
+    if (!$a.UUID -or !(Test-Path (Join-Path $dir ($a.Icon + '.png')))) { throw 'Invalid action or missing icon' }
+}
+$assembly = [Reflection.Assembly]::LoadFile((Join-Path $dir 'CodexPulse.exe'))
+$type = $assembly.GetType('Pulse',$true)
+function Test-PulseResult($method, [object[]]$values, $expected) {
+    $actual = $type.GetMethod($method, [Reflection.BindingFlags]'Static,NonPublic').Invoke($null,$values)
+    if ($actual -cne $expected) { throw "$method expected $expected, got $actual" }
+}
+Test-PulseResult ValidDay @('2024-02-29') $true
+Test-PulseResult ValidDay @('2025-02-29') $false
+Test-PulseResult ValidDay @('31.12.2026') $false
+Test-PulseResult Compact @([long]999,$false) '999'
+Test-PulseResult Compact @([long]1000,$false) '1K'
+Test-PulseResult Compact @([long]1000000,$false) '1M'
+Test-PulseResult Span @([long]59,$false) '59m'
+Test-PulseResult Span @([long]300,$false) '5h'
+Test-PulseResult Span @([long]10080,$false) '7d'
+Write-Output 'Package, resources, four actions and nine functional checks passed.'
+Get-FileHash CodexPulse.zip -Algorithm SHA256
