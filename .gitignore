@@ -1,0 +1,8 @@
+*.exe
+*.zip
+/SHA256SUMS.txt
+*.bak
+.vs/
+Thumbs.db
+
+*.streamDeckPlugin
